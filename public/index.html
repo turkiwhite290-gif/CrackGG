@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>CrackGG – Anticheat dla serwerów FiveM</title>
+<meta name="claude:search" content="Strona produktowa CrackGG, anticheata do serwerów FiveM (GTA V). Opisuje wykrywanie cheatów, bany, licencje, statystyki serwera, cennik i FAQ. Ciemny, fioletowy, gamingowy wygląd w stylu platform SaaS. Zawiera ukryte logo otwierające okno logowania administratora.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080B;--card:#111017;--line:#221f2e;--txt:#ecebf3;--mut:#9a97ab;--acc:#8B5CF6;--acc2:#a78bfa;--ok:#34d399;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08080B;--txt:#ecebf3}}
+:root[data-theme="dark"]{--bg:#08080B;--txt:#ecebf3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(8,8,11,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Sora;cursor:pointer;user-select:none;background:none;border:0;color:var(--txt)}
+.logo svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(139,92,246,.7))}
+.logo.spin svg{animation:spin 1.1s cubic-bezier(.6,-.2,.2,1.2)}
+@keyframes spin{to{transform:rotate(720deg) scale(1.25)}}
+.links{display:flex;gap:22px;margin-left:12px;color:var(--mut);font-size:15px}
+.links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--txt);font-family:inherit;font-size:15px;transition:.2s}
+.btn:hover{border-color:var(--acc)}
+.btn.p{background:linear-gradient(135deg,#8B5CF6,#6d3fe0);border-color:transparent;box-shadow:0 0 28px rgba(139,92,246,.45)}
+.btn.p:hover{box-shadow:0 0 40px rgba(139,92,246,.75)}
+nav .btn{margin-left:auto}
+.hero{padding:84px 0 40px;text-align:center;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:-80px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(139,92,246,.28),transparent);pointer-events:none}
+h1{font-size:clamp(34px,6vw,64px);font-weight:800;max-width:840px;margin:0 auto 20px;position:relative}
+.hero p{color:var(--mut);max-width:600px;margin:0 auto 32px;font-size:18px;position:relative}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.mock{margin:56px auto 0;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 0 80px rgba(139,92,246,.22);overflow:hidden;text-align:left;display:grid;grid-template-columns:190px 1fr;max-width:1000px;position:relative}
+.side{border-right:1px solid var(--line);padding:18px 14px;font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.side b{color:var(--txt);margin-bottom:8px;font-family:Sora}
+.side span{padding:7px 10px;border-radius:8px}.side .on{background:rgba(139,92,246,.16);color:var(--acc2)}
+.main{padding:20px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0d0c12}
+.kpi small{color:var(--mut);font-size:12px}.kpi div{font:700 22px Sora}
+.chart{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0d0c12}
+.chart svg{width:100%;height:120px;display:block}
+.rows{margin-top:14px;font-size:13px;color:var(--mut);display:grid;gap:6px}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#0d0c12}
+.tag{color:var(--bad)}.tag.w{color:#fbbf24}
+section{padding:84px 0}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:14px}
+.lead{color:var(--mut);max-width:620px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;background:linear-gradient(180deg,#13111b,var(--card));transition:.25s}
+.card:hover{border-color:rgba(139,92,246,.6);box-shadow:0 0 30px rgba(139,92,246,.15)}
+.card svg{width:26px;height:26px;stroke:var(--acc2);fill:none;stroke-width:1.7;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:8px}.card p{color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(139,92,246,.18);color:var(--acc2);font:700 14px Sora;margin-bottom:14px}
+.price{grid-template-columns:repeat(5,1fr)}
+.price .card{text-align:center;padding:22px 14px}
+.price .hot{border-color:var(--acc);box-shadow:0 0 36px rgba(139,92,246,.3)}
+.price h3{font-size:22px}.price p{margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--acc2);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.ov{position:fixed;inset:0;background:rgba(4,4,8,.8);backdrop-filter:blur(8px);display:none;place-items:center;z-index:100;padding:20px}
+.ov.on{display:grid}
+.modal{width:100%;max-width:380px;border:1px solid var(--acc);border-radius:20px;background:var(--card);padding:28px;box-shadow:0 0 70px rgba(139,92,246,.45);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal h3{font-size:20px;margin-bottom:6px}.modal p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.modal input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0b0a10;color:var(--txt);font:inherit;margin-bottom:8px}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin-bottom:8px}
+.modal .row{display:flex;gap:10px}.modal .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--card);border:1px solid var(--acc);padding:12px 18px;border-radius:12px;transition:.3s;z-index:120;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.links{display:none}.grid,.steps{grid-template-columns:1fr}.price{grid-template-columns:1fr 1fr}.mock{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tabs{display:flex;gap:6px;margin-bottom:16px;background:#0b0a10;border-radius:10px;padding:4px}.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:8px;border-radius:8px;font:inherit;cursor:pointer}.tabs button.on{background:rgba(139,92,246,.2);color:var(--txt)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<button class="logo" id="logo" aria-label="CrackGG"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 8 5 13 12 15 7-2 12-7 12-15V7z" fill="#8B5CF6"/><path d="m17 8-5 9h4l-1 7 5-9h-4z" fill="#08080B"/></svg>CrackGG</button>
+<div class="links"><a href="#funkcje">Funkcje</a><a href="#jak">Jak to działa</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a><a href="#" data-soon>Dokumentacja</a></div>
+<a class="btn p" href="/dashboard" data-auth>Panel</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Anticheat, który wykrywa, blokuje i dokumentuje.</h1>
+<p>CrackGG chroni Twój serwer FiveM przed oszustami. Zarządzaj licencjami, banami, wykryciami i konfiguracją z jednego miejsca.</p>
+<div class="cta"><a class="btn" href="#cennik">Zobacz cennik</a><a class="btn p" href="/dashboard" data-auth>Otwórz panel</a></div>
+<div class="mock" aria-label="Podgląd panelu">
+<div class="side"><b>CrackGG</b><span class="on">Panel</span><span>Gracze</span><span>Mapa na żywo</span><span>Bany</span><span>Flagi</span><span>Config</span><span>Logi</span><span>Licencje</span></div>
+<div class="main">
+<div class="kpis"><div class="kpi"><small>Gracze online</small><div>128</div></div><div class="kpi"><small>Zbanowani</small><div>342</div></div><div class="kpi"><small>Wersja</small><div>1.0.0</div></div><div class="kpi"><small>Licencja</small><div style="color:var(--ok)">Aktywna</div></div></div>
+<div class="chart"><svg viewBox="0 0 600 120" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".5"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><path d="M0 90C60 80 90 30 150 50S250 100 310 60 420 10 480 40 560 70 600 30V120H0z" fill="url(#g)"/><path d="M0 90C60 80 90 30 150 50S250 100 310 60 420 10 480 40 560 70 600 30" fill="none" stroke="#a78bfa" stroke-width="2.5"/></svg></div>
+<div class="rows"><div><span>Podejrzany event ekonomiczny</span><span class="tag">Wysokie · Ban</span></div><div><span>Nieautoryzowany spawn pojazdu</span><span class="tag w">Średnie · Warn</span></div></div>
+</div></div>
+</div></header>
+
+<section id="funkcje"><div class="wrap">
+<h2>Wszystko, czego potrzebuje administrator serwera.</h2>
+<p class="lead">Moduły wykrywania działają niezależnie, a każda decyzja trafia do logu z pełnym kontekstem.</p>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Wykrywanie cheatów</h3><p>Niedozwolone modyfikacje, podejrzane eventy, nieautoryzowany spawn i zmiany danych gracza. Każde wykrycie ma poziom zagrożenia.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><h3>System banów</h3><p>Warn, kick, ban lub tylko log. Progi zapobiegają banom z pojedynczego, niepewnego sygnału, a każdą decyzję da się sprawdzić.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/></svg><h3>System licencji</h3><p>Klucz w formacie CRACKGG-XXXX-XXXX-XXXX-XXXX. Weryfikacja po stronie backendu, blokowanie i przypisanie do serwera.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Statystyki serwera</h3><p>Gracze online, aktywność na wykresie i ostatnie wykrycia. Serwer pojawia się w panelu automatycznie po aktywacji licencji.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg><h3>Konfiguracja na żywo</h3><p>Zmieniaj progi i akcje w panelu. Zasób synchronizuje bany i ustawienia bez restartu serwera.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 3C6 3 2 12 2 12s4 9 10 9 10-9 10-9-4-9-10-9z"/></svg><h3>Bezpieczeństwo</h3><p>Podpisane żądania, ochrona endpointów API, walidacja danych i logi audytowe dla każdej akcji administratora.</p></div>
+</div></div></section>
+
+<section id="jak"><div class="wrap">
+<h2>Działa od pierwszego startu serwera.</h2>
+<p class="lead">Bez ręcznego dodawania serwera w panelu.</p>
+<div class="steps">
+<div class="card"><h3>Wgraj zasób</h3><p>Skopiuj folder crackgg_anticheat do resources.</p></div>
+<div class="card"><h3>Wpisz klucz</h3><p>Dodaj klucz licencyjny w config.lua i ustaw ensure w server.cfg.</p></div>
+<div class="card"><h3>Aktywacja</h3><p>Zasób łączy się z backendem i weryfikuje licencję.</p></div>
+<div class="card"><h3>Serwer w panelu</h3><p>Status ONLINE, wersja, liczba graczy i wykrycia.</p></div>
+</div></div></section>
+
+<section id="cennik"><div class="wrap">
+<h2>Wybierz czas trwania licencji.</h2>
+<p class="lead">Każda licencja obejmuje wszystkie moduły i aktualizacje zasobu. Ceny zostaną uzupełnione przed startem sprzedaży.</p>
+<div class="grid price">
+<div class="card"><h3>7 dni</h3><p>Test na serwerze</p></div>
+<div class="card"><h3>30 dni</h3><p>Miesiąc ochrony</p></div>
+<div class="card hot"><h3>90 dni</h3><p>Kwartał ochrony</p></div>
+<div class="card"><h3>180 dni</h3><p>Pół roku ochrony</p></div>
+<div class="card"><h3>Lifetime</h3><p>Bez terminu ważności</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:760px">
+<h2>Pytania i odpowiedzi</h2><p class="lead">Najczęstsze pytania przed instalacją.</p>
+<details><summary>Czy CrackGG banuje automatycznie?</summary><p>Tylko po przekroczeniu progów. Pojedynczy, niepewny sygnał kończy się logiem lub ostrzeżeniem, a każdą decyzję można sprawdzić w logach.</p></details>
+<details><summary>Jak aktywować licencję?</summary><p>Wpisz klucz w config.lua i dodaj ensure crackgg_anticheat do server.cfg. Zasób zweryfikuje klucz i zarejestruje serwer w panelu.</p></details>
+<details><summary>Czy mogę przenieść licencję na inny serwer?</summary><p>Tak. Administrator przypisuje klucz do serwera w panelu licencji.</p></details>
+<details><summary>Co się dzieje po wygaśnięciu licencji?</summary><p>Zasób przestaje raportować do panelu, a serwer pokazuje status wygasłej licencji do czasu odnowienia.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 CrackGG. Anticheat dla FiveM.</span><span>Funkcje · Cennik · FAQ · Dokumentacja</span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal">
+<h3 id="mt">Dostęp administratora</h3><p>Podaj hasło, aby otworzyć Admin Panel.</p>
+<input id="pw" type="password" placeholder="Hasło" autocomplete="off" aria-label="Hasło administratora">
+<div class="err" id="err" role="alert"></div>
+<div class="row"><button class="btn" id="cx">Anuluj</button><button class="btn p" id="go">Zaloguj</button></div>
+</div></div>
+<div class="ov" id="auth" role="dialog" aria-modal="true" aria-labelledby="at"><div class="modal">
+<h3 id="at">Panel CrackGG</h3><p id="ap">Zaloguj się lub załóż konto, aby wejść do panelu.</p>
+<div class="tabs"><button id="tl" class="on" type="button">Logowanie</button><button id="tr" type="button">Nowe konto</button></div>
+<input id="a1" placeholder="E-mail lub nazwa" autocomplete="username" aria-label="Login">
+<input id="a2" placeholder="Nazwa użytkownika" autocomplete="nickname" aria-label="Nazwa użytkownika" hidden>
+<input id="a3" type="password" placeholder="Hasło (min. 8 znaków)" autocomplete="current-password" aria-label="Hasło">
+<div class="err" id="aerr" role="alert"></div>
+<div class="row"><button class="btn" id="acx" type="button">Anuluj</button><button class="btn p" id="ago" type="button">Zaloguj</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2600)}
+document.querySelectorAll("[data-soon]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();toast("Ta część jest jeszcze w budowie.")})});
+var n=0,tm;
+$("#logo").addEventListener("click",function(){
+  n++;clearTimeout(tm);tm=setTimeout(function(){n=0},2500);
+  if(n>=5){n=0;var l=$("#logo");l.classList.add("spin");
+    setTimeout(function(){l.classList.remove("spin");$("#ov").classList.add("on");$("#pw").value="";$("#err").textContent="";$("#pw").focus()},1100)}
+});
+function close(){$("#ov").classList.remove("on")}
+$("#cx").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close();if(e.key==="Enter"&&$("#ov").classList.contains("on"))$("#go").click()});
+$("#go").onclick=function(){
+  var p=$("#pw").value;if(!p){$("#err").textContent="Wpisz hasło.";return}
+  $("#go").disabled=true;$("#err").textContent="";
+  /* Hasło sprawdza wyłącznie backend. Frontend go nie zna. */
+  fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:p})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(){location.href="/admin"})
+  .catch(function(e){$("#err").textContent=(e.message==="401"||e.message==="403")?"Nieprawidłowe hasło.":"Brak połączenia z backendem. Logowanie będzie działać po jego uruchomieniu."})
+  .finally(function(){$("#go").disabled=false});
+};
+
+var mode="login";
+function setMode(m){mode=m;var r=m==="register";$("#tl").classList.toggle("on",!r);$("#tr").classList.toggle("on",r);$("#a2").hidden=!r;
+  $("#a1").placeholder=r?"E-mail":"E-mail lub nazwa";$("#a3").autocomplete=r?"new-password":"current-password";$("#ago").textContent=r?"Załóż konto":"Zaloguj";$("#aerr").textContent=""}
+function openAuth(){setMode("login");$("#auth").classList.add("on");$("#a1").focus()}
+$("#tl").onclick=function(){setMode("login")};$("#tr").onclick=function(){setMode("register")};
+$("#acx").onclick=function(){$("#auth").classList.remove("on")};
+document.querySelectorAll("[data-auth]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();
+  fetch("/api/me").then(function(r){if(r.ok)location.href="/dashboard";else openAuth()}).catch(openAuth)})});
+document.addEventListener("keydown",function(e){if(!$("#auth").classList.contains("on"))return;if(e.key==="Escape")$("#auth").classList.remove("on");if(e.key==="Enter")$("#ago").click()});
+$("#ago").onclick=function(){
+  var r=mode==="register",b=r?{email:$("#a1").value,username:$("#a2").value,password:$("#a3").value}:{login:$("#a1").value,password:$("#a3").value};
+  $("#ago").disabled=true;$("#aerr").textContent="";
+  fetch("/api/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})
+  .then(function(x){return x.json().then(function(d){if(!x.ok)throw new Error(d.error||"Błąd.");return d})})
+  .then(function(){location.href="/dashboard"})
+  .catch(function(e){$("#aerr").textContent=e.message==="Failed to fetch"?"Brak połączenia z serwerem.":e.message})
+  .finally(function(){$("#ago").disabled=false});
+};
+</script>
+</body>
+</html>

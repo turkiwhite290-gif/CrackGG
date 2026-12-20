@@ -1,0 +1,19 @@
+CRACKGG ANTICHEAT – INSTALACJA
+1. Rozpakuj crackgg_anticheat.zip. Folder crackgg_anticheat skopiuj do resources.
+2. Otwórz crackgg_anticheat/config.lua.
+3. Ustaw Config.ApiBase na publiczny HTTPS URL backendu.
+4. Ustaw Config.LicenseKey na wygenerowany klucz aktywnej licencji.
+5. Ustaw Config.IngestToken na tę samą losową wartość co FIVEM_INGEST_TOKEN w backend/.env.
+6. W server.cfg dodaj: ensure crackgg_anticheat
+7. Zrestartuj zasób/serwer. Sprawdź heartbeat w Admin > Serwery FiveM i sygnały w Admin > Wykrycia.
+
+BACKEND .env:
+FIVEM_INGEST_TOKEN=dlugi-losowy-sekret-minimum-32-znaki
+CRACKGG_BOT_TOKEN=inny-dlugi-losowy-sekret-minimum-32-znaki
+
+WAŻNE:
+- Backend musi być osiągalny z serwera FiveM przez HTTPS.
+- Nie umieszczaj tokenu ingest w publicznym repozytorium ani nie udostępniaj config.lua.
+- Client-side signals są niewiarygodne i mają severity=low. Nie banuj na ich podstawie.
+- Entity/explosion burst to heurystyki. Przetestuj je na stagingu i dostrój limity przed włączeniem blokowania.
+- To nie wykrywa wszystkich cheatów i nie zastępuje walidacji ekonomii, inventory, damage i eventów po stronie własnych zasobów.

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrackGG – Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head><body>
+<div class="app">
+<aside class="sb" id="sb"></aside><div class="scrim" id="scrim"></div>
+<div><header class="top"><button class="btn s burger" id="bg" aria-label="Menu"></button><h1 id="ttl">Panel</h1>
+<div class="r"><span id="lic"></span><span class="muted" id="who"></span><button class="btn s" id="out"></button></div></header>
+<main class="content" id="main"></main></div></div>
+<script src="/ui.js"></script>
+<script>
+const MODS=[['MODERACJA',[['panel','Panel','grid','Podsumowanie serwerów, graczy i wykryć.'],['gracze','Gracze','users','Gracze online i offline z identyfikatorami i historią wykryć.'],['historia','Historia graczy','history','Pełna historia połączeń, flag i kar każdego gracza.'],['porownaj','Porównaj graczy','compare','Zestawienie dwóch kont: wspólne identyfikatory i podejrzane powiązania.'],['mapa','Mapa na żywo','map','Pozycje graczy na mapie w czasie rzeczywistym.'],['bany','Bany','ban','Lista banów z powodem, datą i możliwością cofnięcia.'],['flagi','Flagi','flag','Podejrzane zachowania oczekujące na decyzję moderatora.'],['lookup','Lookup','search','Wyszukiwarka gracza po nicku, identyfikatorze lub IP.']]],
+['ZARZĄDZANIE',[['analityka','Analityka','chart','Statystyki aktywności i wykryć w czasie.'],['config','Config','cog','Progi wykryć i akcje (warn, kick, ban, log only).'],['konsola','Konsola','terminal','Podgląd i polecenia serwera.'],['zasoby','Zasoby','box','Zasoby serwera monitorowane przez CrackGG.'],['admini','Administratorzy','shield','Konta moderatorów i ich uprawnienia.'],['menu','Menu In-Game','menu','Ustawienia menu moderatora w grze.'],['logi','Logi','list','Dziennik zdarzeń i decyzji z możliwością audytu.'],['licencje','Licencje','key','Aktywuj klucz i sprawdź status licencji.'],['pobierz','Pobierz','dl','Pobierz zasób FiveM i instrukcję instalacji.']]]];
+const ALL=MODS.flatMap(g=>g[1]);let ME=null;
+const main=$('#main');
+$('#bg').innerHTML=icon('burger');$('#out').innerHTML=icon('out')+' Wyloguj';$('#out').onclick=logout;
+$('#bg').onclick=()=>$('#sb').classList.toggle('open');$('#scrim').onclick=()=>$('#sb').classList.remove('open');
+function buildNav(){const on=(location.hash||'#panel').slice(1);
+  $('#sb').innerHTML=`<div class="brand">${LOGO}CrackGG<small>Panel</small></div>`+MODS.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,t,i])=>`<button class="nv${id===on?' on':''}" data-id="${id}">${icon(i)}<span>${t}</span>${!ME.license&&id!=='licencje'&&id!=='pobierz'?icon('lock').replace('class="ico"','class="ico lk"'):''}</button>`).join('')).join('')+'<div class="sp"></div><a class="nv" href="/">'+icon('home')+'<span>Strona główna</span></a>';
+  $('#sb').querySelectorAll('.nv[data-id]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+  $('#who').textContent=ME.username;
+  const l=ME.license;$('#lic').innerHTML=l?badge('active')+' <span class="muted">'+(l.expires_at?daysLeft(l.expires_at)+' dni':'Lifetime')+'</span>':badge('none');}
+const daysLeft=e=>Math.max(0,Math.ceil((new Date(e.replace(' ','T')+'Z')-Date.now())/864e5));
+function lockedHtml(t){return `<div class="lockwrap"><div class="ghost" aria-hidden="true"><div class="tiles">${'<div class="sk" style="height:96px"></div>'.repeat(4)}</div><div class="sk" style="height:220px;margin-bottom:14px"></div><div class="sk" style="height:54px;margin-bottom:10px"></div><div class="sk" style="height:54px"></div></div>
+<div class="lockcard">${icon('lock')}<h3>${esc(t)} wymaga licencji</h3><p>Wklej klucz od administratora w zakładce Licencje, a ta sekcja odblokuje się od razu.</p><a class="btn p" href="#licencje">${icon('key')} Wklej klucz licencji</a></div></div>`}
+function emptyHtml(m){return `<div class="card empty">${icon(m[2])}<h3>${esc(m[1])}</h3><p>${esc(m[3])}</p><p style="margin-top:10px">Brak połączonych serwerów. Dodaj zasób crackgg_anticheat do serwera FiveM, a dane pojawią się tutaj automatycznie.</p></div>`}
+async function viewPanel(){main.innerHTML='<div class="tiles">'+'<div class="sk" style="height:96px"></div>'.repeat(4)+'</div>';
+  try{const d=await api('/api/panel/overview');const l=d.license;
+  main.innerHTML=`<div class="tiles"><div class="tile"><small>Gracze online</small><b>${d.players_online}</b></div><div class="tile"><small>Zbanowani gracze</small><b>${d.banned}</b></div><div class="tile"><small>Połączone serwery</small><b>${d.servers}</b></div><div class="tile"><small>Status licencji</small><b style="font-size:20px;padding-top:6px">${badge('active')}</b><small style="margin-top:6px">${TL[l.type]}${l.expires_at?' · '+daysLeft(l.expires_at)+' dni':''}</small></div></div>
+  <div class="g2"><div class="card"><h3>Aktywność graczy</h3><p class="muted">Wykres pojawi się po podłączeniu pierwszego serwera.</p><div class="bars" aria-hidden="true">${'<div style="height:3%"></div>'.repeat(24)}</div></div>
+  <div class="card"><h3>Szybkie akcje</h3><div class="list" style="margin-top:12px"><a class="btn" href="#licencje">${icon('key')} Zarządzaj licencją</a><a class="btn" href="#zasoby">${icon('box')} Instalacja zasobu</a><a class="btn" href="#bany">${icon('ban')} Lista banów</a></div></div></div>
+  <div class="card"><h3>Ostatnie wykrycia</h3><p class="muted">Brak wykryć. Pojawią się tu, gdy serwer zacznie raportować.</p></div>`}
+  catch(e){if(e.code==='NO_LICENSE'){await boot();return}main.innerHTML='<div class="card empty"><h3>Nie udało się wczytać panelu</h3><p>'+esc(e.message)+'</p></div>'}}
+async function viewLic(){main.innerHTML='<div class="sk" style="height:160px"></div>';
+  let d;try{d=await api('/api/license')}catch(e){main.innerHTML='<div class="card empty"><h3>Błąd</h3><p>'+esc(e.message)+'</p></div>';return}
+  const c=d.current;let st='';
+  if(c){const left=c.expires_at?daysLeft(c.expires_at):null,pct=c.expires_at?Math.min(100,left/c.duration_days*100):100;
+    st=`<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>Twoja licencja</h3><p class="muted">Typ: ${TL[c.type]} · klucz ${esc(c.key_hint)}</p></div>${badge('active')}</div><div class="prog"><i style="width:${pct}%"></i></div><p class="muted">${c.expires_at?'Pozostało '+left+' dni · wygasa '+fd(c.expires_at):'Licencja bezterminowa'} · aktywowana ${fd(c.activated_at)}</p></div>`}
+  else st=`<div class="card" style="margin-bottom:14px"><h3>Brak aktywnej licencji</h3><p class="muted">Sekcje panelu są zablokowane, dopóki nie aktywujesz klucza.</p></div>`;
+  main.innerHTML=st+`<div class="card" style="margin-bottom:14px"><h3>Aktywuj licencję</h3><p class="muted" style="margin-bottom:14px">Wklej klucz, który wygenerował administrator.</p><div class="bar" style="margin:0"><input id="k" class="mono" placeholder="CRACKGG-XXXX-XXXX-XXXX-XXXX" maxlength="29" autocomplete="off" aria-label="Klucz licencji"><button class="btn p" id="ak">${icon('key')} Aktywuj</button></div></div>
+  <div class="card tw"><div style="padding:18px 22px 6px"><h3>Twoje klucze</h3></div><table><thead><tr><th>Klucz</th><th>Typ</th><th>Status</th><th>Aktywowano</th><th>Wygasa</th></tr></thead><tbody>${d.licenses.length?d.licenses.map(l=>`<tr><td class="mono">${esc(l.key_hint)}</td><td>${TL[l.type]}</td><td>${badge(l.status)}</td><td>${fd(l.activated_at)}</td><td>${l.expires_at?fd(l.expires_at):'Nigdy'}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">Nie aktywowano jeszcze żadnego klucza.</td></tr>'}</tbody></table></div>`;
+  const k=$('#k'),b=$('#ak');
+  const go=async()=>{const v=k.value.trim();if(!v){toast('Wklej klucz licencji.','err');return}b.disabled=true;try{await api('/api/license/activate',{method:'POST',body:{key:v}});toast('Licencja aktywowana.');await boot()}catch(e){toast(e.message,'err');b.disabled=false}};
+  b.onclick=go;k.onkeydown=e=>{if(e.key==='Enter')go()};k.oninput=()=>{k.value=k.value.toUpperCase()}}
+
+function viewDownload(){main.innerHTML=`<div class="card"><h3>CrackGG FiveM Anticheat</h3><p class="muted">Pobierz zasób, wgraj folder do resources i skonfiguruj klucz licencji oraz token API.</p>
+<div class="bar" style="margin-top:16px"><a class="btn p" href="/downloads/crackgg_anticheat.zip" download>${icon('dl')} Pobierz zasób .zip</a><a class="btn" href="/downloads/INSTALL.txt" download>${icon('list')} Instrukcja instalacji</a></div>
+<p class="muted" style="margin-top:14px">Po instalacji sprawdź konsolę serwera i zakładkę Wykrycia w Admin Panelu. Detekcje są sygnałami do weryfikacji, nie gwarancją wykrycia każdego cheata.</p></div>
+<div class="card" style="margin-top:14px"><h3>Konfiguracja</h3><ol><li>Rozpakuj <code>crackgg_anticheat</code> do folderu <code>resources</code>.</li><li>W <code>config.lua</code> ustaw URL backendu, klucz licencji i token ingest.</li><li>Dodaj <code>ensure crackgg_anticheat</code> do <code>server.cfg</code>.</li><li>Upewnij się, że backend jest publicznie dostępny przez HTTPS z serwera FiveM.</li></ol></div>`}
+async function render(){const id=(location.hash||'#panel').slice(1),m=ALL.find(x=>x[0]===id)||ALL[0];
+  $('#ttl').textContent=m[1];document.title='CrackGG – '+m[1];buildNav();$('#sb').classList.remove('open');
+  if(m[0]==='licencje')return viewLic();
+  if(m[0]==='pobierz')return viewDownload();
+  if(!ME.license&&m[0]!=='pobierz'){main.innerHTML=lockedHtml(m[1]);return}
+  if(m[0]==='panel')return viewPanel();
+  main.innerHTML=emptyHtml(m)}
+async function boot(){try{ME=await api('/api/me')}catch{location.href='/';return}await render()}
+window.addEventListener('hashchange',render);boot();
+</script></body></html>
